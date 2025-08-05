@@ -1,0 +1,20 @@
+package com.tatyanajacques.Desafio01.services;
+
+import com.tatyanajacques.Desafio01.entities.Order;
+import org.springframework.stereotype.Service;
+
+
+@Service
+public class OrderService {
+    private ShippingService shippingService;
+
+    public OrderService(ShippingService shippingService) {
+        this.shippingService = shippingService;
+    }
+
+    public double total(Order order){
+        return order.getBasic()
+                - order.getBasic() * order.getDiscount()
+                + shippingService.shipment(order);
+    }
+}
